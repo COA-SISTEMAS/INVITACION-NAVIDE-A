@@ -241,9 +241,21 @@ input::placeholder,textarea::placeholder{color:#927c73;opacity:1}
   .detail strong{font-size:14px}
 }
 
+
+/* Control discreto del sonido mágico */
+.magic-sound{
+ position:fixed;right:16px;top:16px;z-index:20;
+ width:38px;height:38px;border:1px solid #d9bd91;border-radius:50%;
+ background:rgba(255,249,240,.9);color:#6f2930;
+ display:grid;place-items:center;font-size:16px;cursor:pointer;
+ box-shadow:0 3px 12px rgba(70,25,25,.10);
+}
+.magic-sound:focus-visible{outline:2px solid #9b6b36;outline-offset:3px}
+
 </style>
 </head>
 <body>
+<button class="magic-sound" id="magicSound" type="button" aria-label="Activar sonido mágico" title="Activar sonido mágico">♫</button>
 <main>
 <section class="hero" aria-labelledby="title">
   <div class="topline">Agroindustrias Cayo Blanco te invita a nuestra</div>
