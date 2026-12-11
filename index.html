@@ -129,6 +129,22 @@ textarea{resize:vertical}
  .timebox b{font-size:20px}
 }
 
+
+/* Tarjetas de fecha, hora y lugar: lectura cómoda en móviles y tablets */
+@media(max-width:800px){
+ .details{grid-template-columns:minmax(0,1fr);width:100%;max-width:440px;gap:10px;margin:24px auto 0}
+ .detail{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;text-align:left;padding:14px 16px;min-height:76px}
+ .detail .symbol{grid-column:1;grid-row:1 / span 2;width:34px;height:34px;justify-self:center;margin:0}
+ .detail small{grid-column:2;grid-row:1;display:block;margin:0 0 3px;font-size:9px;letter-spacing:.16em}
+ .detail strong{grid-column:2;grid-row:2;display:block;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ .details{gap:8px;margin-top:20px}
+ .detail{grid-template-columns:36px minmax(0,1fr);column-gap:9px;padding:12px 13px;min-height:70px}
+ .detail .symbol{width:30px;height:30px;font-size:11px}
+ .detail strong{font-size:13px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.sparkle{display:none}}
 </style>
 </head>
