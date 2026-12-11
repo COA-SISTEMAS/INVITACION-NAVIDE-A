@@ -138,13 +138,7 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
   const url='https://wa.me/?text='+encodeURIComponent(msg);
   window.open(url,'_blank','noopener,noreferrer');
  });
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reduce){
-  for(let i=0;i<24;i++){
-   const flake=document.createElement('span');flake.className='snow';flake.textContent=Math.random()>.5?'❄':'·';
-   flake.style.left=Math.random()*100+'vw';flake.style.animationDuration=(9+Math.random()*13)+'s';flake.style.animationDelay=(-Math.random()*20)+'s';flake.style.fontSize=(9+Math.random()*12)+'px';document.body.appendChild(flake);
-  }
- }
+
 })();
 </script>
 </body>
