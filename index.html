@@ -156,6 +156,25 @@ textarea{resize:vertical}
  .detail strong{font-size:13px}
 }
 
+
+/* Entrada delicada: la tarjeta se despliega al abrir la invitación */
+@keyframes cardReveal{0%{opacity:0;transform:perspective(1200px) rotateX(-7deg) translateY(22px);transform-origin:top center}65%{opacity:1;transform:perspective(1200px) rotateX(1deg) translateY(-2px)}100%{opacity:1;transform:perspective(1200px) rotateX(0) translateY(0)}}
+@keyframes sectionReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:cardReveal 1.05s cubic-bezier(.2,.75,.25,1) both}
+.section{animation:sectionReveal .8s .22s ease-out both}
+.footer{animation:sectionReveal .8s .38s ease-out both}
+.section h2{color:#542b27}
+.section>p{color:#70534b}
+label{color:#542b27}
+input,textarea{color:#49332e}
+input::placeholder,textarea::placeholder{color:#927c73;opacity:1}
+.choice span{color:#72564f}
+.choice input:checked+span{background:#a83a32;border-color:#a83a32;color:#fff}
+.submit{background:linear-gradient(135deg,#c94d40,#9f2928);color:#fff}
+#confirmation{background:#fff0e4;border:1px solid #d4a66a;color:#542b27;text-align:center;font-weight:600}
+#confirmation strong{color:#a83a32}
+@media(prefers-reduced-motion:reduce){.hero,.section,.footer{animation:none!important}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.sparkle{display:none}}
 </style>
 </head>
@@ -225,8 +244,12 @@ textarea{resize:vertical}
   if(!name||!attendanceValue)return;
   const note=$('note').value.trim();
   const msg=['*Confirmación – Navidad Agroindustrias Cayo Blanco*','Nombre: '+name,'Respuesta: '+attendanceValue,note?'Comentario: '+note:'','Evento: 17 de diciembre de 2026, 6:00 p. m.','Lugar: Restaurante Altoque, Juticalpa'].filter(Boolean).join('\n');
-  $('confirmation').classList.add('show');
-  $('confirmation').textContent='¡Gracias, '+name+'! WhatsApp abrirá tu confirmación para enviarla al organizador.';
+  const confirmation=$('confirmation');
+  confirmation.classList.add('show');
+  confirmation.innerHTML=attendanceValue.startsWith('¡Sí')
+   ? '<strong>¡Qué alegría, '+name+'!</strong><br>Nos encantará compartir esta noche contigo. Tu mensaje está listo en WhatsApp; pulsa “Enviar” para completar tu confirmación.'
+   : '<strong>Gracias por avisarnos, '+name+'.</strong><br>Lamentamos que no puedas acompañarnos. Agradecemos mucho que nos hayas confirmado. Tu mensaje está listo en WhatsApp; pulsa “Enviar” para compartirlo.';
+  confirmation.scrollIntoView({behavior:'smooth',block:'nearest'});
   const url='https://wa.me/50488633324?text='+encodeURIComponent(msg);
   window.open(url,'_blank','noopener,noreferrer');
  });
