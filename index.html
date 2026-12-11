@@ -312,6 +312,44 @@ input::placeholder,textarea::placeholder{color:#927c73;opacity:1}
   ['days','hours','minutes'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));
  }
  tick();setInterval(tick,15000);
+
+ // Sonido mágico de campanillas. Los navegadores lo permiten tras un primer toque.
+ let magicPlayed=false, soundEnabled=true, audioContext=null;
+ function playMagicSound(){
+  if(magicPlayed||!soundEnabled)return;
+  magicPlayed=true;
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)return;
+   audioContext=audioContext||new AudioCtx();
+   if(audioContext.state==='suspended')audioContext.resume();
+   const now=audioContext.currentTime;
+   const master=audioContext.createGain();
+   master.gain.setValueAtTime(0.0001,now);
+   master.gain.exponentialRampToValueAtTime(0.13,now+0.08);
+   master.gain.exponentialRampToValueAtTime(0.0001,now+2.2);
+   master.connect(audioContext.destination);
+   [659.25,783.99,987.77,1318.51,1567.98].forEach((freq,i)=>{
+    const osc=audioContext.createOscillator(), gain=audioContext.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(freq,now+i*.15);
+    gain.gain.setValueAtTime(0.0001,now+i*.15);
+    gain.gain.exponentialRampToValueAtTime(.16,now+i*.15+.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001,now+i*.15+1.25);
+    osc.connect(gain);gain.connect(master);
+    osc.start(now+i*.15);osc.stop(now+i*.15+1.3);
+   });
+  }catch(err){}
+ }
+ const soundButton=$('magicSound');
+ soundButton.addEventListener('click',function(e){
+  e.stopPropagation();
+  if(!magicPlayed){playMagicSound();soundButton.textContent='♪';}
+  else{soundEnabled=!soundEnabled;soundButton.textContent=soundEnabled?'♪':'♫';}
+ });
+ document.addEventListener('pointerdown',function(){
+  if(!magicPlayed){playMagicSound();soundButton.textContent='♪';}
+ },{once:true,passive:true});
+
  const hero=document.querySelector('.hero');
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<22;i++){const s=document.createElement('i');s.className='sparkle';s.setAttribute('aria-hidden','true');s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*90)+'%';s.style.setProperty('--duration',(3+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*6)+'s';hero.appendChild(s);}}
  $('rsvp').addEventListener('submit',function(e){
