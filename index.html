@@ -10,35 +10,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--wine:#651d2b;--wine2:#7b2637;--gold:#c8a878;--cream:#fffaf5;--muted:#e7d9d2;--ink:#3b2027}
+:root{--wine:#681f30;--wine2:#87384a;--gold:#b99562;--cream:#fffaf6;--muted:#e9ddd5;--ink:#49343a;--body:#75636a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6efeb;color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(135deg,#f8f1ed,#efe3dd);z-index:0}
 main{position:relative;z-index:1;max-width:1060px;margin:auto;padding:30px 20px 70px}
 .hero{position:relative;overflow:hidden;border:1px solid #d8c4b8;border-radius:8px;background:linear-gradient(145deg,#fffdfa,#fbf5f1);box-shadow:0 22px 65px #4b1c281a;padding:clamp(28px,6vw,72px);text-align:center}
-.hero:before,.hero:after{display:none}
+.hero:before,.hero:after{content:"";display:block;position:absolute;width:230px;height:230px;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.5;background:radial-gradient(circle,rgba(214,184,137,.23),rgba(214,184,137,0) 68%);animation:glow 6s ease-in-out infinite alternate}.hero:before{top:-115px;left:-95px}.hero:after{bottom:-130px;right:-100px;animation-delay:2s}
 .topline{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--wine);font-weight:700}
 .ornament{display:none}
 h1{font-family:"Playfair Display",serif;font-size:clamp(48px,9vw,92px);line-height:.98;font-weight:600;margin:16px 0;color:var(--wine)}
 h1 span{display:block;color:var(--wine2);font-size:.62em;font-style:italic;margin-top:12px}
-.intro{max-width:610px;margin:25px auto 0;color:#6f5960;line-height:1.8;font-size:16px}
+.intro{max-width:610px;margin:25px auto 0;color:var(--body);line-height:1.8;font-size:16px}
 .company{margin-top:30px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);font-weight:700}
 .rule{height:1px;max-width:340px;margin:30px auto;background:linear-gradient(90deg,transparent,#c8a878,transparent)}
 .invite{font-family:"Playfair Display",serif;font-size:clamp(22px,4vw,32px);line-height:1.4;margin:0 auto;color:var(--wine)}
 .details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px auto 0;max-width:760px}
 .detail{border:1px solid #e3d4ca;background:#fff;border-radius:12px;padding:19px 12px}
-.detail .symbol{font-size:21px}.detail small{display:block;color:var(--wine);text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:700;margin:9px 0 6px}
+.detail .symbol{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #d9c4a7;border-radius:50%;font-family:"Playfair Display",serif;font-size:12px;color:var(--wine)}.detail small{display:block;color:var(--wine);text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:700;margin:9px 0 6px}
 .detail strong{font-size:15px;line-height:1.45}
-.message{max-width:730px;margin:42px auto 0;padding:0 8px;color:#e5dece;line-height:1.9;font-size:15px}
-.message strong{color:var(--gold);font-weight:600}
+.message{max-width:730px;margin:42px auto 0;padding:0 8px;color:var(--body);line-height:1.9;font-size:15px}
+.message strong{color:var(--wine);font-weight:700}
 .countdown{display:flex;justify-content:center;gap:12px;margin:28px auto 0}
 .timebox{min-width:66px;padding:12px 10px;border-radius:12px;background:#fff;border:1px solid #e4d5cb}
-.timebox b{display:block;font-family:"Playfair Display",serif;font-size:27px;color:var(--gold)}
+.timebox b{display:block;font-family:"Playfair Display",serif;font-size:27px;color:var(--wine)}
 .timebox span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#846f73}
-.section{margin:24px 0 0;padding:clamp(24px,5vw,42px);border:1px solid #dfcec4;border-radius:8px;background:#fffdfa}
-.section h2{font:600 32px "Playfair Display",serif;margin:0 0 8px;color:var(--wine)}
-.section>p{color:#735f64;line-height:1.7;margin:0 0 24px}
-form{display:grid;gap:16px;max-width:650px}
-label{display:block;font-size:13px;color:#e9dfca;font-weight:600;margin-bottom:8px}
+.section{margin:24px auto 0;padding:clamp(24px,5vw,42px);border:1px solid #dfcec4;border-radius:8px;background:#fffdfa}
+.section h2{font:600 32px "Playfair Display",serif;margin:0 0 8px;color:var(--wine);text-align:center}
+.section>p{color:var(--body);line-height:1.7;margin:0 auto 24px;max-width:580px;text-align:center}
+form{display:grid;gap:17px;width:100%;max-width:520px;margin:28px auto 0;text-align:left}
+label{display:block;font-size:13px;color:var(--wine);font-weight:600;margin-bottom:8px}
 input,select,textarea{width:100%;border:1px solid #dfcec4;border-radius:8px;background:#fff;color:var(--ink);padding:14px 15px;font:inherit;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--wine);box-shadow:0 0 0 3px #651d2b12}
 select option{background:#fff}
@@ -50,15 +50,14 @@ select option{background:#fff}
 button{border:0;border-radius:999px;padding:15px 22px;background:var(--wine);color:#fff;font:700 14px "DM Sans",sans-serif;cursor:pointer;transition:transform .2s,filter .2s}
 button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .submit{width:100%;margin-top:3px}
-.hint{font-size:12px;color:#c6bdab;line-height:1.6;margin:0}
+.hint{font-size:12px;color:var(--body);line-height:1.6;margin:0;text-align:center}
 #confirmation{display:none;margin-top:18px;padding:17px;border-radius:14px;background:#f8eeeb;border:1px solid #d9c2b9;color:var(--wine);line-height:1.6}
 #confirmation.show{display:block}
 .footer{text-align:center;color:#806c70;font-size:12px;line-height:1.8;padding:30px 10px 0}
 .footer strong{color:var(--wine);letter-spacing:.12em}
-.snow{position:fixed;top:-12px;color:#fff;opacity:.7;pointer-events:none;z-index:2;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.1}}
+.sparkle{position:absolute;z-index:0;width:5px;height:5px;border-radius:50%;background:#d9bb8b;box-shadow:0 0 7px 2px rgba(201,166,112,.55),0 0 18px 5px rgba(201,166,112,.18);pointer-events:none;animation:twinkle var(--duration,4s) ease-in-out infinite;opacity:0}.sparkle:after{content:"";position:absolute;left:2px;top:-4px;width:1px;height:13px;background:linear-gradient(transparent,#e4c99d,transparent);transform:rotate(45deg)}@keyframes twinkle{0%,100%{opacity:0;transform:scale(.45)}45%{opacity:.8;transform:scale(1)}70%{opacity:.2;transform:scale(.65)}}@keyframes glow{from{opacity:.25;transform:scale(.9)}to{opacity:.65;transform:scale(1.12)}}
 @media(max-width:640px){main{padding:14px 12px 45px}.hero{border-radius:8px;padding:42px 20px}.hero:before{display:none}.hero:after{display:none}.details{grid-template-columns:1fr;max-width:330px}.detail{padding:14px}.detail .symbol{display:inline-block;margin-right:8px}.detail small{display:inline-block;margin:0 8px 0 0}.detail strong{display:inline-block}.countdown{gap:7px}.timebox{min-width:58px;padding:10px 6px}.timebox b{font-size:23px}.choice-row{grid-template-columns:1fr}.section{border-radius:8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.sparkle{display:none}}
 </style>
 </head>
 <body>
@@ -77,9 +76,9 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
     <div class="detail"><span class="symbol" aria-hidden="true">03</span><small>Lugar</small><strong>Restaurante Altoque<br>Juticalpa</strong></div>
   </div>
   <div class="message">
-    <strong>¡Que no falte el sabor catracho!</strong><br>
-    Así como en nuestra tierra la Navidad se vive entre abrazos, buena comida, música y el calor de nuestra gente, queremos reunirnos para compartir una noche llena de alegría. Que esta celebración nos recuerde que los mejores logros también se construyen en equipo. Gracias por cada esfuerzo, por el compromiso y por ser parte de esta gran familia.<br><br>
-    <strong>¡Te esperamos para celebrar juntos y cerrar el año con el corazón contento!</strong>
+    <strong>La Navidad es aún más especial cuando la compartimos.</strong><br>
+    Queremos regalarte una noche para hacer una pausa, disfrutar de buena compañía y celebrar todo lo bueno que hemos construido durante este año. Será un gusto encontrarnos, compartir sonrisas y crear recuerdos que nos acompañen mucho después de estas fiestas.<br><br>
+    <strong>¡Nos encantará celebrar esta Navidad contigo!</strong>
   </div>
   <div class="rule"></div>
   <div class="topline">La cuenta regresiva para celebrar</div>
@@ -102,10 +101,9 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
         <label class="choice"><input type="radio" name="attendance" value="No podré asistir"><span>Esta vez no podré</span></label>
       </div>
     </div>
-    <div id="guests-wrap"><label for="guests">¿Cuántas personas asistirán contigo, incluyéndote?</label><select id="guests" name="guests"><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select></div>
     <div><label for="note">Un comentario (opcional)</label><textarea id="note" name="note" rows="2" maxlength="250" placeholder="¿Algo que debamos saber?"></textarea></div>
     <button class="submit" type="submit">Enviar confirmación</button>
-    <p class="hint">Al enviar, se abrirá WhatsApp con tu respuesta lista para compartir. Solo tendrás que elegir el contacto organizador y pulsar enviar.</p>
+    <p class="hint">Tu confirmación se enviará directamente por WhatsApp al equipo organizador.</p>
   </form>
   <div id="confirmation" role="status" aria-live="polite"></div>
 </section>
@@ -117,25 +115,23 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
  const $=id=>document.getElementById(id);
  function tick(){
   let diff=target-Date.now();
-  if(diff<=0){$('countdown').innerHTML='<p style="color:#d9b875">¡Llegó el momento de celebrar! 🎄</p>';return}
+  if(diff<=0){$('countdown').innerHTML='<p style="color:#681f30">¡Llegó el momento de celebrar!</p>';return}
   const vals=[Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)];
   ['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));
  }
  tick();setInterval(tick,1000);
- const attendance=[...document.querySelectorAll('input[name="attendance"]')];
- const guestsWrap=$('guests-wrap');
- attendance.forEach(el=>el.addEventListener('change',()=>{guestsWrap.style.display=el.value.startsWith('¡Sí')?'block':'none'}));
+ const hero=document.querySelector('.hero');
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<22;i++){const s=document.createElement('i');s.className='sparkle';s.setAttribute('aria-hidden','true');s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*90)+'%';s.style.setProperty('--duration',(3+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*6)+'s';hero.appendChild(s);}}
  $('rsvp').addEventListener('submit',function(e){
   e.preventDefault();
   const name=$('name').value.trim();
   const attendanceValue=document.querySelector('input[name="attendance"]:checked')?.value;
   if(!name||!attendanceValue)return;
-  const guests=attendanceValue.startsWith('¡Sí')?$('guests').value:'0';
   const note=$('note').value.trim();
-  const msg=['*Confirmación – Navidad Agroindustrias Cayo Blanco*','Nombre: '+name,'Respuesta: '+attendanceValue,guests!=='0'?'Personas: '+guests:'',note?'Comentario: '+note:'','Evento: 17 de diciembre de 2026, 6:00 p. m.','Lugar: Restaurante Altoque, Juticalpa'].filter(Boolean).join('\n');
+  const msg=['*Confirmación – Navidad Agroindustrias Cayo Blanco*','Nombre: '+name,'Respuesta: '+attendanceValue,note?'Comentario: '+note:'','Evento: 17 de diciembre de 2026, 6:00 p. m.','Lugar: Restaurante Altoque, Juticalpa'].filter(Boolean).join('\n');
   $('confirmation').classList.add('show');
-  $('confirmation').textContent='¡Gracias, '+name+'! Tu mensaje está listo. WhatsApp se abrirá para que selecciones el contacto organizador y envíes tu confirmación.';
-  const url='https://wa.me/?text='+encodeURIComponent(msg);
+  $('confirmation').textContent='¡Gracias, '+name+'! WhatsApp abrirá tu confirmación para enviarla al organizador.';
+  const url='https://wa.me/50488633324?text='+encodeURIComponent(msg);
   window.open(url,'_blank','noopener,noreferrer');
  });
 
