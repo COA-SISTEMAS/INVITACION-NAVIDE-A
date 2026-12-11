@@ -53,6 +53,10 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .hint{font-size:12px;color:var(--body);line-height:1.6;margin:0;text-align:center}
 #confirmation{display:none;margin-top:18px;padding:17px;border-radius:14px;background:#f8e9df;border:1px solid #e8c7b5;color:var(--wine);line-height:1.6}
 #confirmation.show{display:block}
+#confirmation{scroll-margin-top:24px}
+.whatsapp-link{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:12px 20px;border-radius:999px;background:#542b27;color:#fff8ef;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 5px 14px #542b2722}
+.whatsapp-link:hover{background:#a83a32}
+
 .footer{text-align:center;color:#f7e7d8;font-size:12px;line-height:1.9;padding:30px 10px 0;text-shadow:0 1px 2px #54131655}
 .footer strong{color:#f2c98f;letter-spacing:.14em;text-shadow:0 1px 3px #54131666}
 .sparkle{position:absolute;z-index:0;width:5px;height:5px;border-radius:50%;background:#f2c77c;box-shadow:0 0 7px 2px rgba(242,199,124,.7),0 0 18px 5px rgba(242,199,124,.3);pointer-events:none;animation:twinkle var(--duration,4s) ease-in-out infinite;opacity:0}.sparkle:after{content:"";position:absolute;left:2px;top:-4px;width:1px;height:13px;background:linear-gradient(transparent,#f0d58c,transparent);transform:rotate(45deg)}@keyframes twinkle{0%,100%{opacity:0;transform:scale(.45)}45%{opacity:.8;transform:scale(1)}70%{opacity:.2;transform:scale(.65)}}@keyframes glow{from{opacity:.25;transform:scale(.9)}to{opacity:.65;transform:scale(1.12)}}
@@ -245,13 +249,15 @@ input::placeholder,textarea::placeholder{color:#927c73;opacity:1}
   const note=$('note').value.trim();
   const msg=['*Confirmación – Navidad Agroindustrias Cayo Blanco*','Nombre: '+name,'Respuesta: '+attendanceValue,note?'Comentario: '+note:'','Evento: 17 de diciembre de 2026, 6:00 p. m.','Lugar: Restaurante Altoque, Juticalpa'].filter(Boolean).join('\n');
   const confirmation=$('confirmation');
-  confirmation.classList.add('show');
-  confirmation.innerHTML=attendanceValue.startsWith('¡Sí')
-   ? '<strong>¡Qué alegría, '+name+'!</strong><br>Nos encantará compartir esta noche contigo. Tu mensaje está listo en WhatsApp; pulsa “Enviar” para completar tu confirmación.'
-   : '<strong>Gracias por avisarnos, '+name+'.</strong><br>Lamentamos que no puedas acompañarnos. Agradecemos mucho que nos hayas confirmado. Tu mensaje está listo en WhatsApp; pulsa “Enviar” para compartirlo.';
-  confirmation.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const safeName=name.replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]});
   const url='https://wa.me/50488633324?text='+encodeURIComponent(msg);
-  window.open(url,'_blank','noopener,noreferrer');
+  confirmation.classList.add('show');
+  confirmation.innerHTML=(attendanceValue.startsWith('¡Sí')
+   ? '<strong>¡Qué alegría, '+safeName+'!</strong><br>Nos encantará compartir esta noche contigo.'
+   : '<strong>Gracias por avisarnos, '+safeName+'.</strong><br>Lamentamos que no puedas acompañarnos. Agradecemos mucho que nos hayas confirmado.')
+   + '<br>Tu respuesta está preparada. Para enviarla, pulsa el botón de WhatsApp.'
+   + '<br><a class="whatsapp-link" href="'+url+'" target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>';
+  confirmation.scrollIntoView({behavior:'smooth',block:'center'});
  });
 
 })();
