@@ -130,6 +130,20 @@ textarea{resize:vertical}
 }
 
 
+/* Pulido visual móvil: centrar números y equilibrar el encabezado */
+@media(max-width:800px){
+ .detail .symbol{display:flex!important;align-items:center;justify-content:center;text-align:center;line-height:1;flex:none;margin:0!important;padding:0}
+ .detail small,.detail strong{min-width:0}
+ .detail strong{align-self:start}
+}
+@media(max-width:640px){
+ .hero{padding-top:30px}
+ .brand-logo{width:min(170px,56%);max-height:100px;margin-bottom:14px}
+ h1{margin-top:12px}
+ .intro{margin-top:15px}
+ .details{margin-top:20px}
+ .message{margin-top:30px}
+}
 /* Tarjetas de fecha, hora y lugar: lectura cómoda en móviles y tablets */
 @media(max-width:800px){
  .details{grid-template-columns:minmax(0,1fr);width:100%;max-width:440px;gap:10px;margin:24px auto 0}
