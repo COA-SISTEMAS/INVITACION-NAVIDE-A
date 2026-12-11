@@ -58,6 +58,11 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .sparkle{position:absolute;z-index:0;width:5px;height:5px;border-radius:50%;background:#d9bb8b;box-shadow:0 0 7px 2px rgba(201,166,112,.55),0 0 18px 5px rgba(201,166,112,.18);pointer-events:none;animation:twinkle var(--duration,4s) ease-in-out infinite;opacity:0}.sparkle:after{content:"";position:absolute;left:2px;top:-4px;width:1px;height:13px;background:linear-gradient(transparent,#e4c99d,transparent);transform:rotate(45deg)}@keyframes twinkle{0%,100%{opacity:0;transform:scale(.45)}45%{opacity:.8;transform:scale(1)}70%{opacity:.2;transform:scale(.65)}}@keyframes glow{from{opacity:.25;transform:scale(.9)}to{opacity:.65;transform:scale(1.12)}}
 @media(max-width:640px){main{padding:14px 12px 45px}.hero{border-radius:8px;padding:42px 20px}.hero:before{display:none}.hero:after{display:none}.details{grid-template-columns:1fr;max-width:330px}.detail{padding:14px}.detail .symbol{display:inline-block;margin-right:8px}.detail small{display:inline-block;margin:0 8px 0 0}.detail strong{display:inline-block}.countdown{gap:7px}.timebox{min-width:58px;padding:10px 6px}.timebox b{font-size:23px}.choice-row{grid-template-columns:1fr}.section{border-radius:8px}}
 
+
+.brand-logo{display:block;width:min(250px,58%);height:auto;max-height:150px;object-fit:contain;margin:0 auto 22px;position:relative;z-index:1}
+.hero>.topline,.hero>h1,.hero>.intro,.hero>.company,.hero>.rule,.hero>.invite,.hero>.details,.hero>.message,.hero>.countdown{position:relative;z-index:1}
+@media(max-width:640px){.brand-logo{width:min(185px,62%);max-height:112px;margin-bottom:18px}}
+
 /* Adaptación para pantallas grandes, tabletas y móviles */
 main{width:min(100%,1060px)}
 .hero,.section{width:100%;min-width:0}
@@ -130,11 +135,12 @@ textarea{resize:vertical}
 <body>
 <main>
 <section class="hero" aria-labelledby="title">
+  <img class="brand-logo" src="logo%20123.png" alt="Agroindustrias Cayo Blanco" width="250" height="auto">
   <div class="topline">Agroindustrias Cayo Blanco</div>
   
   <h1 id="title">Navidad<span>para compartir</span></h1>
   <p class="intro">Hay momentos que se vuelven especiales cuando los compartimos con las personas que hacen parte de nuestra historia.</p>
-  <div class="company">Tiene el gusto de invitarte a celebrar</div>
+  <div class="company">Te invitamos a celebrar</div>
   <div class="rule"></div>
   <p class="invite">Una noche para agradecer, celebrar y brindar por todo lo que logramos juntos.</p>
   <div class="details">
@@ -170,7 +176,7 @@ textarea{resize:vertical}
     </div>
     <div><label for="note">Un comentario (opcional)</label><textarea id="note" name="note" rows="2" maxlength="250" placeholder="¿Algo que debamos saber?"></textarea></div>
     <button class="submit" type="submit">Enviar confirmación</button>
-    <p class="hint">Tu confirmación se enviará directamente por WhatsApp al equipo organizador.</p>
+    <p class="hint">Tu confirmación se enviará por WhatsApp.</p>
   </form>
   <div id="confirmation" role="status" aria-live="polite"></div>
 </section>
